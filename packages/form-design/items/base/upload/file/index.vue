@@ -15,6 +15,7 @@
         :upload-auto-hidden="record.options.uploadHidden"
     />
 </template>
+
 <script>
 import Upload from '../upload.vue'
 import { getConfigCache } from '../../../../../utils/cache.js'
@@ -27,7 +28,6 @@ export default {
     // created() {
     //         this.updateArrayDefaultValue()
     // }
-
     computed: {
         uploadConfig() {
             let config_ = this.ngConfig.uploadConfig

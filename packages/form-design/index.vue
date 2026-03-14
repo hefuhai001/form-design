@@ -233,8 +233,6 @@ export default {
     },
     inject: ['$ngofrm_components'],
     created() {
-        console.log('this.$config', this.$config)
-        console.log('$ngofrm_components', this.$ngofrm_components)
         if (this.httpConfig) {
             window.nghttpConfig = this.httpConfig
         }
@@ -252,27 +250,19 @@ export default {
         },
         // 返回编辑好的模板
         getModel() {
-            const model = cloneDeep(this.template)
-
-            return model
+            return cloneDeep(this.template)
         },
         // 初始化模板
         initModel(formTemplate) {
-            //this.formTemplate = cloneDeep(formTemplate)
             const modelData = cloneDeep(formTemplate)
-
             this.importData(modelData)
         },
         // 从模板处导入json表单模板
         importData(formTemplate = {}) {
-            //this.formTemplate = formTemplate
             this.template.list = formTemplate.list
-
             for (let k in formTemplate.config) {
                 this.template.config[k] = formTemplate.config[k]
             }
-
-            //this.template.config = formTemplate.config;
         },
         useLocale(val) {
             use(val)
@@ -319,99 +309,5 @@ export default {
 .form-design .properties-panel {
     height: 100%;
     box-shadow: -3px 0 6px rgba(48, 65, 86, 0.35);
-}
-</style>
-
-<style>
-.togglelefts {
-    width: 14px;
-    height: 54px;
-    border: solid 1px #dadada;
-    border-top-left-radius: 3px;
-    border-bottom-left-radius: 3px;
-    background: #fff;
-    position: absolute;
-    top: 45%;
-    margin-top: -27px;
-    z-index: 1000;
-    border-right: solid 1px #fff;
-    cursor: pointer;
-}
-.togglelefts:before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 3px;
-    width: 0;
-    height: 0;
-    border-right: 5px solid #0662ac;
-    border-bottom: 5px solid transparent;
-    border-top: 5px solid transparent;
-}
-.togglelefts:after {
-    content: '';
-    position: absolute;
-    top: 21px;
-    left: 4px;
-    width: 0;
-    height: 0;
-    border-bottom: 4px solid transparent;
-    border-right: 4px solid #fff;
-    border-top: 4px solid transparent;
-}
-
-.togglelefts:hover {
-    background: #d9f1ff;
-}
-.togglelefts:hover:before {
-    border-right: 5px solid #fff;
-    border-bottom: 5px solid transparent;
-    border-top: 5px solid transparent;
-}
-.togglelefts:hover:after {
-    border-bottom: 4px solid transparent;
-    border-right: 4px solid #d9f1ff;
-    border-top: 4px solid transparent;
-}
-
-.arrowR:before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 4px;
-    width: 0;
-    height: 0;
-    border-left: 5px solid #0662ac;
-    border-bottom: 5px solid transparent;
-    border-top: 5px solid transparent;
-    border-right: none;
-    cursor: pointer;
-}
-.arrowR:after {
-    content: '';
-    position: absolute;
-    top: 21px;
-    left: 4px;
-    width: 0;
-    height: 0;
-    border-bottom: 4px solid transparent;
-    border-left: 4px solid #fff;
-    border-top: 4px solid transparent;
-    border-right: none;
-    cursor: pointer;
-}
-.arrowR:hover:before {
-    border-left: 5px solid #fff;
-    border-bottom: 5px solid transparent;
-    border-right: none;
-    border-top: 5px solid transparent;
-    cursor: pointer;
-}
-.arrowR:hover:after {
-    border-right: none;
-    border-bottom: 4px solid transparent;
-    border-left: 4px solid #005eaa;
-    border-top: 4px solid transparent;
-    cursor: pointer;
 }
 </style>

@@ -86,7 +86,7 @@ export default {
             return {}
         },
         // 配置的数据字典
-        configDicts() {
+        configDict() {
             if (this.config && this.config.dicts) {
                 return this.config.dicts
             }
@@ -139,7 +139,7 @@ export default {
             deep: true,
             immediate: false,
         },
-        configDicts: {
+        configDict: {
             handler(newVal) {
                 setDictCache(newVal)
             },
@@ -159,8 +159,8 @@ export default {
         if (this.httpConfig) {
             window.nghttpConfig = this.httpConfig
         }
-        if (this.configDicts) {
-            setDictCache(this.configDicts)
+        if (this.configDict) {
+            setDictCache(this.configDict)
         }
         if (this.components) {
             setComponentCache(this.components)
@@ -203,14 +203,14 @@ export default {
             // 根据组件ID 是否隐藏为准
             // 根据 formTemplate.config.outputHidden 来判断是否要输出隐藏
             if (!this.formTemplate.config || !this.formTemplate.config.outputHidden) {
-                const formdesign = document.getElementById(this.randomId)
+                const formDesign = document.getElementById(this.randomId)
 
                 // 循环当前数据 非P 开头的统一不深入第二层
                 for (let key in data) {
                     if (key.indexOf('_label') > 0) continue
                     //  判断key的id是否还在
                     // 目前采用隐藏的手段，修改之前判断在不在的方法为判断是否隐藏
-                    const key_div = formdesign.querySelector('#' + key)
+                    const key_div = formDesign.querySelector('#' + key)
                     if (!key_div || (key_div.style && key_div.style.display == 'none')) {
                         // 删除
                         delete data[key]

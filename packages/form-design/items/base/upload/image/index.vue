@@ -20,6 +20,7 @@
 import Upload from '../upload.vue'
 
 import mixin from '../../../mixin.js'
+import { getConfigCache } from '../../../../../utils/cache.js'
 
 export default {
     mixins: [mixin],
